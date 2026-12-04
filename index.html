@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday HUỲNH TNY ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #060305;
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .float-tile {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 8, 13, 0.72);
+      border: 1px solid rgba(255, 117, 143, 0.35);
+      border-radius: 10px;
+      padding: 5px 10px 5px 5px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      animation: driftTile linear infinite;
+      white-space: nowrap;
+    }
+
+    .float-tile img {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .float-tile span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd6e0;
+    }
+
+    @keyframes driftTile {
+      0% { transform: translate3d(0, 20px, 0); opacity: 0; }
+      12% { opacity: 0.92; }
+      88% { opacity: 0.92; }
+      100% { transform: translate3d(-140px, -110vh, 0); opacity: 0; }
+    }
+
+    .particle-heart-wrap {
+      position: fixed;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .countdown-view {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .big-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(110px, 24vw, 210px);
+      line-height: 1;
+      color: #ff4d8d;
+      text-shadow:
+        0 0 18px rgba(255, 77, 141, 0.85),
+        0 0 42px rgba(255, 20, 100, 0.55);
+      letter-spacing: 6px;
+      animation: popCount 0.75s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    .big-phrase {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(34px, 7.6vw, 82px);
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: #ff5c93;
+      text-shadow:
+        0 0 16px rgba(255, 92, 147, 0.8),
+        0 0 38px rgba(230, 20, 90, 0.5);
+      max-width: 92vw;
+      animation: popCount 0.65s ease;
+    }
+
+    .hint-tap {
+      margin-top: 18px;
+      font-size: 13px;
+      color: rgba(255, 214, 224, 0.75);
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes popCount {
+      0% { transform: scale(0.55); opacity: 0.2; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* KHUNG THIỆP ĐÔI 3 TRANG */
+    .wish-book {
+      display: none;
+      width: 100%;
+      max-width: 700px;
+      background: #fff9fa;
+      color: #2d161e;
+      border-radius: 18px;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.75),
+        0 0 30px rgba(255, 77, 141, 0.28);
+      overflow: hidden;
+      animation: openBook 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wish-book.active {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+    }
+
+    @media (max-width: 620px) {
+      .wish-book.active {
+        grid-template-columns: 1fr;
+        max-height: 85vh;
+        overflow-y: auto;
+      }
+    }
+
+    @keyframes openBook {
+      from { opacity: 0; transform: scale(0.84) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .page-swap-out {
+      opacity: 0;
+      transform: translateX(-18px) scale(0.97);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .page-swap-in {
+      animation: slidePageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slidePageIn {
+      from { opacity: 0; transform: translateX(22px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .book-left {
+      background: linear-gradient(160deg, #ffeef2, #ffd6e0);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-right: 1px dashed rgba(214, 28, 78, 0.25);
+    }
+
+    .photo-polaroid {
+      background: #fff;
+      padding: 8px 8px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(140, 20, 55, 0.18);
+      transform: rotate(-2.5deg);
+      width: 100%;
+      max-width: 225px;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #ffe5ec;
+    }
+
+    .for-you-badge {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      color: #c9184a;
+    }
+
+    .page-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(201, 24, 74, 0.28);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 99px;
+      background: #c9184a;
+    }
+
+    .book-right {
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(255, 143, 163, 0.18) 32px
+        );
+    }
+
+    .letter-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 31px;
+      color: #c9184a;
+      margin-bottom: 6px;
+    }
+
+    .letter-body {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22.5px;
+      line-height: 1.48;
+      color: #3b1924;
+      white-space: pre-line;
+      min-height: 165px;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    /* CUỐN SỔ TAY CUTE + ẢNH GHÉP HÌNH TRÁI TIM */
+    .notebook-view {
+      display: none;
+      width: 100%;
+      max-width: 740px;
+      position: relative;
+      background: linear-gradient(145deg, #fff5f8, #ffe0ea);
+      color: #3a1523;
+      border-radius: 12px 24px 24px 12px;
+      padding: 24px 24px 22px 42px;
+      border: 2px solid #ff9ebb;
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.78),
+        0 0 36px rgba(255, 77, 141, 0.35);
+      animation: openBook 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .notebook-view.active {
+      display: block;
+    }
+
+    .notebook-spine {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 12px;
+      width: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .spiral-ring {
+      width: 24px;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #888, #fff, #999);
+      border: 1.5px solid #c9184a;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+      transform: translateX(-6px);
+    }
+
+    .cute-stickers-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .notebook-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 34px;
+      color: #c9184a;
+    }
+
+    .sticker-row {
+      display: flex;
+      gap: 8px;
+      font-size: 22px;
+    }
+
+    .sticker-bounce {
+      display: inline-block;
+      animation: stickerHop 1.8s infinite ease-in-out;
+    }
+    .sticker-bounce:nth-child(2) { animation-delay: 0.25s; }
+    .sticker-bounce:nth-child(3) { animation-delay: 0.5s; }
+    .sticker-bounce:nth-child(4) { animation-delay: 0.75s; }
+
+    @keyframes stickerHop {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(8deg) scale(1.12); }
+    }
+
+    .heart-collage-stage {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 320px;
+      margin: 8px auto 14px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(255, 143, 163, 0.25), rgba(255, 255, 255, 0.65));
+      border: 2px dashed #ff758f;
+      overflow: hidden;
+    }
+
+    .collage-photo {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      margin-left: -34px;
+      margin-top: -34px;
+      border-radius: 12px;
+      padding: 3px;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(201, 24, 74, 0.28);
+      transition: all 0.95s cubic-bezier(0.22, 1.35, 0.36, 1);
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .collage-photo:hover {
+      z-index: 8;
+      transform: scale(1.18) rotate(0deg) !important;
+    }
+
+    .collage-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .notebook-note {
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 4px solid #ff4d6d;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: #4a192c;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .notebook-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SỔ TAY GHI ĐIỀU ƯỚC */
+    .wishlist-notebook {
+      display: none;
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #fff9fb 0px,
+          #fff9fb 33px,
+          rgba(255, 133, 179, 0.24) 34px
+        );
+      color: #3a1523;
+      border-radius: 12px 24px 24px 12px;
+      padding: 24px 24px 22px 44px;
+      border: 2px solid #ff8fab;
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.78),
+        0 0 36px rgba(255, 77, 141, 0.35);
+      animation: openBook 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 88vh;
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .wishlist-notebook.active {
+      display: block;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 95px;
+      border-radius: 14px;
+      border: 2px solid #ff9ebb;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 12px 14px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: #3b1924;
+      resize: vertical;
+      outline: none;
+      margin: 10px 0 12px;
+    }
+
+    .wish-textarea:focus {
+      border-color: #ff4d6d;
+      box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.16);
+    }
+
+    .wish-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 14px;
+      max-height: 155px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-item-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-left: 4px solid #ff4d6d;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: #4a192c;
+      box-shadow: 0 4px 12px rgba(201, 24, 74, 0.1);
+    }
+
+    /* PHẦN THỔI BÁNH KEM SINH NHẬT */
+    .cake-view {
+      display: none;
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(160deg, #fff5f8, #ffe0ea);
+      color: #3a1523;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 2px solid #ff9ebb;
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.78),
+        0 0 38px rgba(255, 77, 141, 0.35);
+      animation: openBook 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cake-view.active {
+      display: block;
+    }
+
+    .cake-stage {
+      position: relative;
+      width: 240px;
+      height: 210px;
+      margin: 12px auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .candle-group {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      z-index: 4;
+      margin-bottom: -4px;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 46px;
+      border-radius: 6px 6px 3px 3px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ff4d6d,
+        #ff4d6d 6px,
+        #fff0f3 6px,
+        #fff0f3 12px
+      );
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #ff5400, #ffb703 65%, #fff3b0 100%);
+      box-shadow: 0 0 14px #ff9e00, 0 0 26px #ff4d6d;
+      animation: flameFlicker 0.22s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke-puff.rise {
+      animation: smokeRise 1.2s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translate(-50%, 4px) scale(0.7); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(1.35); }
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) rotate(-4deg) scale(0.96); }
+      100% { transform: translateX(-50%) rotate(4deg) scale(1.06); }
+    }
+
+    .cake-tier-top {
+      width: 150px;
+      height: 54px;
+      background: linear-gradient(180deg, #ff8fab, #ff5c8a);
+      border-radius: 16px 16px 6px 6px;
+      position: relative;
+      z-index: 3;
+      box-shadow: inset 0 -6px rgba(180, 20, 70, 0.18);
+    }
+
+    .cake-icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: #fff9fb;
+      border-radius: 16px 16px 12px 12px;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+
+    .drip {
+      width: 16px;
+      height: 26px;
+      background: #fff9fb;
+      border-radius: 0 0 12px 12px;
+      margin-top: 8px;
+    }
+
+    .cake-tier-bottom {
+      width: 196px;
+      height: 66px;
+      background: linear-gradient(180deg, #ffb3c6, #ff758f);
+      border-radius: 14px 14px 10px 10px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 10px 24px rgba(201, 24, 74, 0.25);
+    }
+
+    .cake-plate {
+      width: 224px;
+      height: 14px;
+      background: linear-gradient(90deg, #f8f9fa, #ffffff, #e9ecef);
+      border-radius: 99px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      z-index: 1;
+    }
+
+    .cake-wish-result {
+      min-height: 58px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 25px;
+      color: #c9184a;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.04);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff4d8d, #c9184a);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(201, 24, 74, 0.3);
+    }
+
+    .btn-soft {
+      background: #ffe5ec;
+      color: #c9184a;
+    }
+
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="matrix-canvas"></canvas>
+  <canvas class="particle-heart-wrap" id="heart-dots" width="220" height="190"></canvas>
+  <div class="floating-layer" id="floatingLayer"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <input type="file" id="pickerInput" accept="image/*" multiple style="display:none" onchange="handleLocalPick(event)" />
+
+  <div class="top-controls">
+    <button class="btn btn-soft" onclick="document.getElementById('pickerInput').click()">🖼️ Thêm ảnh sổ tay</button>
+    <button class="btn btn-soft" id="musicBtn" onclick="toggleMusic()">🎵 Nhạc: Bật</button>
+    <button class="btn btn-soft" onclick="replayAll()">↻ Xem lại</button>
+    <button class="btn btn-pink" onclick="showWishBook()">Khung lời chúc</button>
+  </div>
+
+  <div class="stage">
+    <!-- ĐẾM NGƯỢC 3-2-1 + CHỮ LỚN -->
+    <div class="countdown-view" id="countdownView" onclick="skipToNext()">
+      <div id="sequenceDisplay" class="big-num">3</div>
+      <div class="hint-tap">Chạm màn hình để chuyển nhanh</div>
+    </div>
+
+    <!-- KHUNG THIỆP ĐÔI 3 TRANG -->
+    <div class="wish-book" id="wishBook">
+      <div class="book-left" id="bookLeft">
+        <div class="photo-polaroid" id="polaroidBox">
+          <img id="mainPhoto" src="niii.jpg" alt="Ảnh sinh nhật HUỲNH TNY" />
+        </div>
+        <div class="for-you-badge" id="photoBadge">For You ❤️ (1/3)</div>
+        <div class="page-dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+      </div>
+
+      <div class="book-right" id="bookRight">
+        <div>
+          <div class="letter-heading" id="letterHeading">Happy Birthday, HUỲNH TNY!</div>
+          <div class="letter-body" id="letterText"></div>
+        </div>
+
+        <div class="book-actions">
+          <button class="btn btn-soft" onclick="prevSlide()">◀ Trang trước</button>
+          <button class="btn btn-soft" onclick="nextSlide()">Trang tiếp ▶</button>
+          <button class="btn btn-pink" onclick="openNotebook()">Bấm tiếp ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUỐN SỔ TAY CUTE + ẢNH GHÉP HÌNH TRÁI TIM -->
+    <div class="notebook-view" id="notebookView">
+      <div class="notebook-spine" id="notebookSpine1"></div>
+
+      <div class="cute-stickers-top">
+        <div class="notebook-title">Sổ Tay Của HUỲNH TNY 🎀</div>
+        <div class="sticker-row">
+          <span class="sticker-bounce">🍓</span>
+          <span class="sticker-bounce">🧸</span>
+          <span class="sticker-bounce">💖</span>
+          <span class="sticker-bounce">✨</span>
+        </div>
+      </div>
+
+      <div class="heart-collage-stage" id="heartCollageStage"></div>
+
+      <div class="notebook-note" id="notebookCaption">
+        BẤT NGỜ CHƯA NÈ , MÓN QUÀ HONG LỚN NHƯNG MÀ CẢ MỘT TẤM LÒNG CỦA ANH DÀNH CHO EM , IU LẮM ĐÓ NHAA
+      </div>
+
+      <div class="notebook-footer">
+        <button class="btn btn-soft" onclick="showWishBook()">◀ Quay lại thiệp</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft" onclick="scatterPhotos()">🔀 Trộn ảnh</button>
+          <button class="btn btn-soft" onclick="formHeartSurprise()">Ghép trái tim ✨</button>
+          <button class="btn btn-pink" onclick="openWishlistNotebook()">Sổ tay ghi điều ước ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SỔ TAY GHI ĐIỀU ƯỚC -->
+    <div class="wishlist-notebook" id="wishlistNotebook">
+      <div class="notebook-spine" id="notebookSpine2"></div>
+
+      <div class="cute-stickers-top">
+        <div class="notebook-title">Sổ Tay Ghi Điều Ước 🌟</div>
+        <div class="sticker-row">
+          <span class="sticker-bounce">🎂</span>
+          <span class="sticker-bounce">🌸</span>
+          <span class="sticker-bounce">💌</span>
+        </div>
+      </div>
+
+      <p style="font-size:14px; color:#5e273c; font-weight:700;">
+        Viết xong điều ước tuổi mới rồi bấm lưu & thổi bánh kem nhé:
+      </p>
+
+      <textarea
+        id="wishInput"
+        class="wish-textarea"
+        placeholder="Ước gì tuổi mới của mình sẽ..."
+      ></textarea>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-soft" onclick="saveWishItem()">Lưu điều ước 💖</button>
+        <button class="btn btn-pink" onclick="openCakeStage()">Thổi bánh kem 🎂 ➔</button>
+      </div>
+
+      <div class="wish-list-box" id="wishListBox"></div>
+
+      <div class="notebook-footer">
+        <button class="btn btn-soft" onclick="openNotebook()">◀ Quay lại trái tim</button>
+        <button class="btn btn-pink" onclick="openCakeStage()">Sang thổi bánh kem 🎂</button>
+      </div>
+    </div>
+
+    <!-- PHẦN THỔI BÁNH KEM SINH NHẬT -->
+    <div class="cake-view" id="cakeView">
+      <div class="notebook-title">Thổi Nến Bánh Kem Cho HUỲNH TNY 🎂</div>
+
+      <div class="cake-stage" onclick="blowOutCandles()">
+        <div class="candle-group">
+          <div class="candle">
+            <div class="flame" id="flame1"></div>
+            <div class="smoke-puff" id="smoke1">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame2"></div>
+            <div class="smoke-puff" id="smoke2">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame" id="flame3"></div>
+            <div class="smoke-puff" id="smoke3">💨</div>
+          </div>
+        </div>
+
+        <div class="cake-tier-top">
+          <div class="cake-icing">
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+            <span class="drip"></span>
+          </div>
+        </div>
+        <div class="cake-tier-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <div class="cake-wish-result" id="cakeWishResult">
+        Nhắm mắt ước một điều thật đẹp rồi bấm "Thổi nến 💨" nhé!
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-soft" onclick="openWishlistNotebook()">◀ Sổ điều ước</button>
+        <button class="btn btn-pink" id="blowBtn" onclick="blowOutCandles()">Thổi nến 💨</button>
+        <button class="btn btn-soft" onclick="lightCandles()">🕯️ Thắp nến lại</button>
+        <button class="btn btn-soft" onclick="replayAll()">↻ Xem lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECIPIENT_NAME = "HUỲNH TNY";
+
+    const SEQUENCE_STEPS = [
+      { type: "num", text: "3", duration: 950 },
+      { type: "num", text: "2", duration: 950 },
+      { type: "num", text: "1", duration: 950 },
+      { type: "phrase", text: "HÔM NAY LÀ NGÀY 8 / 12", duration: 1500 },
+      { type: "phrase", text: "CHÚC MỪNG", duration: 1200 },
+      { type: "phrase", text: "SINH NHẬT", duration: 1200 },
+      { type: "phrase", text: RECIPIENT_NAME, duration: 1450 },
+      { type: "phrase", text: "YÊU EM NHIỀU ❤️", duration: 1500 }
+    ];
+
+    const SLIDES = [
+      {
+        photo: "niii.jpg",
+        badge: "For You ❤️ (1/3)",
+        heading: "Happy Birthday, HUỲNH TNY!",
+        wish:
+          "Chúc HUỲNH TNY có một ngày sinh nhật thật rực rỡ, tràn ngập niềm vui, tiếng cười và những khoảnh khắc ngọt ngào đáng nhớ nhất.\n\n" +
+          "Mong mọi điều dịu dàng và tốt đẹp nhất sẽ luôn đồng hành cùng bạn trong hôm nay và suốt cả năm tới!"
+      },
+      {
+        photo: "nii.jpg",
+        badge: "Sweet Moment ✨ (2/3)",
+        heading: "Tuổi Mới Thật Rạng Rỡ!",
+        wish:
+          "Bước sang tuổi mới, chúc HUỲNH TNY luôn xinh đẹp, vui tươi, giữ mãi nụ cười tỏa nắng và nguồn năng lượng tích cực mỗi ngày.\n\n" +
+          "Chúc bạn đi đến đâu cũng gặp may mắn, bình an và luôn được mọi người yêu thương thật nhiều!"
+      },
+      {
+        photo: "ni.jpg",
+        badge: "Best Wishes 🎂 (3/3)",
+        heading: "Mọi Ước Mơ Thành Hiện Thực!",
+        wish:
+          "Cảm ơn HUỲNH TNY vì đã luôn đáng yêu và tuyệt vời như thế. Chúc mọi dự định, kế hoạch của bạn trong tuổi mới đều suôn sẻ và rực rỡ thành công.\n\n" +
+          "Sinh nhật thật hạnh phúc nhé! Happy Birthday to you! 💖🥳"
+      }
+    ];
+
+    let NOTEBOOK_PHOTOS = [
+      "niii.jpg",
+      "nii.jpg",
+      "ni.jpg"
+    ];
+
+    const FLOAT_CAPTIONS = [
+      "Chúc sinh nhật vui vẻ",
+      "Tuổi mới rạng rỡ",
+      "Luôn hạnh phúc nhé",
+      "Mọi điều như ý ❤️",
+      "Được yêu thương nhiều"
+    ];
+
+    const savedWishes = [
+      "Chúc HUỲNH TNY tuổi mới luôn cười thật tươi và bình an mỗi ngày ✨"
+    ];
+
+    function setSmartImage(imgEl, baseSrc) {
+      if (baseSrc.startsWith("data:") || baseSrc.startsWith("blob:")) {
+        imgEl.src = baseSrc;
+        return;
+      }
+      const stem = baseSrc.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+      const candidates = [baseSrc, stem + ".jpeg", stem + ".png", stem + ".JPG"];
+      let attempt = 0;
+
+      imgEl.onerror = function () {
+        attempt++;
+        if (attempt < candidates.length) {
+          imgEl.src = candidates[attempt];
+        } else {
+          imgEl.onerror = null;
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
+    function handleLocalPick(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const urls = files.map((file) => URL.createObjectURL(file));
+
+      NOTEBOOK_PHOTOS = urls;
+      urls.slice(0, 3).forEach((u, idx) => {
+        if (SLIDES[idx]) SLIDES[idx].photo = u;
+      });
+
+      renderSlide(currentSlideIdx, false);
+      buildCollagePhotos();
+      setTimeout(formHeartSurprise, 200);
+    }
+
+    function buildSpines() {
+      ["notebookSpine1", "notebookSpine2"].forEach((id) => {
+        const spine = document.getElementById(id);
+        if (!spine) return;
+        spine.innerHTML = "";
+        for (let i = 0; i < 12; i++) {
+          const ring = document.createElement("div");
+          ring.className = "spiral-ring";
+          spine.appendChild(ring);
+        }
+      });
+    }
+    buildSpines();
+
+    function getHeartSlot(index, total) {
+      const t = (index / total) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return {
+        x: 200 + hx * 9.2,
+        y: 156 + hy * 8.4,
+        rot: Math.sin(t) * 14
+      };
+    }
+
+    function buildCollagePhotos() {
+      const stage = document.getElementById("heartCollageStage");
+      stage.querySelectorAll(".collage-photo").forEach((el) => el.remove());
+
+      const count = Math.max(16, NOTEBOOK_PHOTOS.length);
+      for (let i = 0; i < count; i++) {
+        const box = document.createElement("div");
+        box.className = "collage-photo";
+        const img = document.createElement("img");
+        setSmartImage(img, NOTEBOOK_PHOTOS[i % NOTEBOOK_PHOTOS.length]);
+        box.appendChild(img);
+
+        const rx = 45 + Math.random() * 310;
+        const ry = 45 + Math.random() * 230;
+        const rRot = (Math.random() - 0.5) * 36;
+        box.style.left = rx + "px";
+        box.style.top = ry + "px";
+        box.style.transform = `rotate(${rRot}deg)`;
+        stage.appendChild(box);
+      }
+    }
+    buildCollagePhotos();
+
+    function scatterPhotos() {
+      const items = document.querySelectorAll("#heartCollageStage .collage-photo");
+      items.forEach((box) => {
+        const rx = 45 + Math.random() * 310;
+        const ry = 45 + Math.random() * 230;
+        const rRot = (Math.random() - 0.5) * 36;
+        box.style.left = rx + "px";
+        box.style.top = ry + "px";
+        box.style.transform = `rotate(${rRot}deg) scale(1)`;
+      });
+    }
+
+    function formHeartSurprise() {
+      const items = document.querySelectorAll("#heartCollageStage .collage-photo");
+      items.forEach((box, idx) => {
+        const slot = getHeartSlot(idx, items.length);
+        setTimeout(() => {
+          box.style.left = slot.x + "px";
+          box.style.top = slot.y + "px";
+          box.style.transform = `rotate(${slot.rot}deg) scale(0.95)`;
+        }, idx * 45);
+      });
+    }
+
+    // Sổ tay ghi điều ước
+    function renderWishList() {
+      const box = document.getElementById("wishListBox");
+      box.innerHTML = "";
+      savedWishes.forEach((w, idx) => {
+        const card = document.createElement("div");
+        card.className = "wish-item-card";
+        card.textContent = `🌸 Điều ước #${idx + 1}: ${w}`;
+        box.appendChild(card);
+      });
+    }
+    renderWishList();
+
+    function saveWishItem(goCakeAfter = false) {
+      const input = document.getElementById("wishInput");
+      const val = input.value.trim();
+      if (val) {
+        savedWishes.push(val);
+        input.value = "";
+        renderWishList();
+      }
+      if (goCakeAfter) openCakeStage();
+    }
+
+    // Hiệu ứng bắn trái tim khi thổi nến
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let fxw = (fxCanvas.width = window.innerWidth);
+    let fxh = (fxCanvas.height = window.innerHeight);
+    const fxHearts = [];
+    const fxColors = ["#ff4d6d", "#ff8fa3", "#ffd166", "#ff758f", "#fff"];
+
+    window.addEventListener("resize", () => {
+      fxw = fxCanvas.width = window.innerWidth;
+      fxh = fxCanvas.height = window.innerHeight;
+    });
+
+    function spawnCakeBurst(count = 65) {
+      for (let i = 0; i < count; i++) {
+        fxHearts.push({
+          x: fxw / 2 + (Math.random() - 0.5) * 80,
+          y: fxh / 2 - 20,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.85) * 11,
+          g: 0.16,
+          size: Math.random() * 12 + 8,
+          alpha: 1,
+          color: fxColors[Math.floor(Math.random() * fxColors.length)]
+        });
+      }
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxw, fxh);
+      for (let i = fxHearts.length - 1; i >= 0; i--) {
+        const p = fxHearts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.g;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          fxHearts.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.fillStyle = p.color;
+        fxCtx.translate(p.x, p.y);
+        const s = p.size / 15;
+        fxCtx.scale(s, s);
+        fxCtx.beginPath();
+        fxCtx.moveTo(0, 5);
+        fxCtx.bezierCurveTo(0, 0, -10, -5, -10, 3);
+        fxCtx.bezierCurveTo(-10, 10, 0, 15, 0, 18);
+        fxCtx.bezierCurveTo(0, 15, 10, 10, 10, 3);
+        fxCtx.bezierCurveTo(10, -5, 0, 0, 0, 5);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+    function blowOutCandles() {
+      const flames = [
+        document.getElementById("flame1"),
+        document.getElementById("flame2"),
+        document.getElementById("flame3")
+      ];
+      const smokes = [
+        document.getElementById("smoke1"),
+        document.getElementById("smoke2"),
+        document.getElementById("smoke3")
+      ];
+
+      flames.forEach((f) => f.classList.add("blown"));
+      smokes.forEach((s) => {
+        s.classList.remove("rise");
+        void s.offsetWidth;
+        s.classList.add("rise");
+      });
+
+      spawnCakeBurst(70);
+      const latestWish = savedWishes[savedWishes.length - 1] || "tuổi mới thật hạnh phúc";
+      document.getElementById("cakeWishResult").textContent =
+        `Chúc điều ước "${latestWish}" của HUỲNH TNY sẽ sớm thành hiện thực nhé! 🎉💖`;
+    }
+
+    function lightCandles() {
+      ["flame1", "flame2", "flame3"].forEach((id) => {
+        document.getElementById(id).classList.remove("blown");
+      });
+      document.getElementById("cakeWishResult").textContent =
+        "Nến đã sáng lại rồi nè! Bấm 'Thổi nến 💨' để ước thêm lần nữa nhé ✨";
+    }
+
+    // ====== NỀN MƯA CHỮ MATRIX ======
+    const mCanvas = document.getElementById("matrix-canvas");
+    const mCtx = mCanvas.getContext("2d");
+    let mw, mh, columns, drops;
+    const matrixChars = "HAPPYBIRTHDAYLOVE0123456789♥★";
+
+    function initMatrix() {
+      mw = mCanvas.width = window.innerWidth;
+      mh = mCanvas.height = window.innerHeight;
+      const fontSize = 15;
+      columns = Math.floor(mw / fontSize);
+      drops = Array.from({ length: columns }, () => Math.random() * -50);
+    }
+
+    function drawMatrix() {
+      mCtx.fillStyle = "rgba(6, 3, 5, 0.14)";
+      mCtx.fillRect(0, 0, mw, mh);
+      mCtx.font = "700 15px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+        mCtx.fillStyle = i % 5 === 0 ? "#ff85b3" : "rgba(255, 51, 120, 0.65)";
+        mCtx.fillText(char, i * 15, drops[i] * 15);
+        if (drops[i] * 15 > mh && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 0.75;
+      }
+      requestAnimationFrame(drawMatrix);
+    }
+    window.addEventListener("resize", initMatrix);
+    initMatrix();
+    drawMatrix();
+
+    // ====== TRÁI TIM CHẤM BI PHÍA TRÊN ======
+    const hCanvas = document.getElementById("heart-dots");
+    const hCtx = hCanvas.getContext("2d");
+    const heartPoints = [];
+
+    for (let t = 0; t < Math.PI * 2; t += 0.08) {
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      for (let r = 0.25; r <= 1; r += 0.22) {
+        heartPoints.push({
+          x: 110 + hx * r * 5.2,
+          y: 95 + hy * r * 5.2,
+          offset: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function drawHeartDots(now) {
+      hCtx.clearRect(0, 0, hCanvas.width, hCanvas.height);
+      const pulse = 1 + Math.sin(now * 0.005) * 0.05;
+      hCtx.save();
+      hCtx.translate(110, 95);
+      hCtx.scale(pulse, pulse);
+      hCtx.translate(-110, -95);
+
+      for (const p of heartPoints) {
+        const twinkle = 0.45 + 0.55 * Math.sin(now * 0.006 + p.offset);
+        hCtx.fillStyle = `rgba(255, 92, 147, ${twinkle.toFixed(2)})`;
+        hCtx.beginPath();
+        hCtx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+        hCtx.fill();
+      }
+      hCtx.restore();
+      requestAnimationFrame(drawHeartDots);
+    }
+    requestAnimationFrame(drawHeartDots);
+
+    // ====== THẺ ẢNH TRÔI LƠ LỬNG NỀN ======
+    const floatLayer = document.getElementById("floatingLayer");
+    function spawnFloatTile() {
+      const tile = document.createElement("div");
+      tile.className = "float-tile";
+      const slide = SLIDES[Math.floor(Math.random() * SLIDES.length)];
+      const caption = FLOAT_CAPTIONS[Math.floor(Math.random() * FLOAT_CAPTIONS.length)];
+      const dur = 11 + Math.random() * 7;
+
+      tile.style.left = Math.random() * 82 + "%";
+      tile.style.bottom = "-50px";
+      tile.style.animationDuration = dur + "s";
+
+      const img = document.createElement("img");
+      setSmartImage(img, slide.photo);
+      const label = document.createElement("span");
+      label.textContent = caption;
+
+      tile.appendChild(img);
+      tile.appendChild(label);
+      floatLayer.appendChild(tile);
+
+      setTimeout(() => tile.remove(), dur * 1000);
+    }
+    setInterval(spawnFloatTile, 1600);
+    for (let i = 0; i < 5; i++) setTimeout(spawnFloatTile, i * 400);
+
+    // ====== NHẠC NỀN TỰ BẬT KHI VÀO FILE ======
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const notes = [
+      [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+      [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0],
+      [261.63, 0.3], [261.63, 0.3], [523.25, 0.6], [440.00, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 1.0],
+      [466.16, 0.3], [466.16, 0.3], [440.00, 0.6], [349.23, 0.6], [392.00, 0.6], [349.23, 1.2]
+    ];
+
+    function playMelodyLoop() {
+      if (!isPlaying) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      let time = audioCtx.currentTime + 0.05;
+      notes.forEach(([freq, dur]) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.exponentialRampToValueAtTime(0.14, time + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+        time += dur + 0.06;
+      });
+
+      const totalMs = notes.reduce((sum, n) => sum + (n[1] + 0.06) * 1000, 0);
+      melodyTimer = setTimeout(playMelodyLoop, totalMs + 600);
+    }
+
+    function startMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById("musicBtn").textContent = "🎵 Nhạc: Bật";
+      playMelodyLoop();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        document.getElementById("musicBtn").textContent = "🎵 Nhạc: Tắt";
+      } else {
+        startMusic();
+      }
+    }
+
+    window.addEventListener("load", () => {
+      startMusic();
+    });
+    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        if (!isPlaying) startMusic();
+        else if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      }, { once: true });
+    });
+
+    // ====== ĐIỀU KHIỂN TOÀN BỘ LUỒNG ======
+    let stepIndex = 0;
+    let stepTimer = null;
+    let currentSlideIdx = 0;
+
+    function hideAllViews() {
+      document.getElementById("countdownView").style.display = "none";
+      document.getElementById("wishBook").classList.remove("active");
+      document.getElementById("notebookView").classList.remove("active");
+      document.getElementById("wishlistNotebook").classList.remove("active");
+      document.getElementById("cakeView").classList.remove("active");
+    }
+
+    function renderStep() {
+      const display = document.getElementById("sequenceDisplay");
+      if (stepIndex >= SEQUENCE_STEPS.length) {
+        showWishBook();
+        return;
+      }
+
+      const current = SEQUENCE_STEPS[stepIndex];
+      display.className = current.type === "num" ? "big-num" : "big-phrase";
+      display.textContent = current.text;
+
+      clearTimeout(stepTimer);
+      stepTimer = setTimeout(() => {
+        stepIndex++;
+        renderStep();
+      }, current.duration);
+    }
+
+    function skipToNext() {
+      startMusic();
+      stepIndex++;
+      renderStep();
+    }
+
+    function renderSlide(idx, animate = true) {
+      currentSlideIdx = idx;
+      const slide = SLIDES[idx];
+      const leftEl = document.getElementById("bookLeft");
+      const rightEl = document.getElementById("bookRight");
+      const polaroid = document.getElementById("polaroidBox");
+
+      const applyContent = () => {
+        setSmartImage(document.getElementById("mainPhoto"), slide.photo);
+        document.getElementById("photoBadge").textContent = slide.badge;
+        document.getElementById("letterHeading").textContent = slide.heading;
+        document.getElementById("letterText").textContent = slide.wish;
+        polaroid.style.transform = idx % 2 === 0 ? "rotate(-2.5deg)" : "rotate(2.2deg)";
+
+        document.querySelectorAll(".page-dots .dot").forEach((d, i) => {
+          d.classList.toggle("active", i === idx);
+        });
+      };
+
+      if (!animate) {
+        applyContent();
+        return;
+      }
+
+      leftEl.classList.add("page-swap-out");
+      rightEl.classList.add("page-swap-out");
+
+      setTimeout(() => {
+        applyContent();
+        leftEl.classList.remove("page-swap-out");
+        rightEl.classList.remove("page-swap-out");
+        leftEl.classList.add("page-swap-in");
+        rightEl.classList.add("page-swap-in");
+
+        setTimeout(() => {
+          leftEl.classList.remove("page-swap-in");
+          rightEl.classList.remove("page-swap-in");
+        }, 460);
+      }, 240);
+    }
+
+    function showWishBook() {
+      startMusic();
+      clearTimeout(stepTimer);
+      hideAllViews();
+      document.getElementById("wishBook").classList.add("active");
+      renderSlide(currentSlideIdx, false);
+    }
+
+    function nextSlide() {
+      startMusic();
+      const next = (currentSlideIdx + 1) % SLIDES.length;
+      renderSlide(next, true);
+    }
+
+    function prevSlide() {
+      startMusic();
+      const prev = (currentSlideIdx - 1 + SLIDES.length) % SLIDES.length;
+      renderSlide(prev, true);
+    }
+
+    function goToSlide(idx) {
+      if (idx === currentSlideIdx) return;
+      startMusic();
+      renderSlide(idx, true);
+    }
+
+    function openNotebook() {
+      startMusic();
+      clearTimeout(stepTimer);
+      hideAllViews();
+      document.getElementById("notebookView").classList.add("active");
+      buildCollagePhotos();
+      setTimeout(formHeartSurprise, 220);
+    }
+
+    function openWishlistNotebook() {
+      startMusic();
+      clearTimeout(stepTimer);
+      hideAllViews();
+      document.getElementById("wishlistNotebook").classList.add("active");
+      renderWishList();
+    }
+
+    function openCakeStage() {
+      startMusic();
+      clearTimeout(stepTimer);
+      hideAllViews();
+      document.getElementById("cakeView").classList.add("active");
+      lightCandles();
+    }
+
+    function replayAll() {
+      startMusic();
+      clearTimeout(stepTimer);
+      stepIndex = 0;
+      currentSlideIdx = 0;
+      hideAllViews();
+      document.getElementById("countdownView").style.display = "block";
+      renderStep();
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
